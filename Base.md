@@ -15,22 +15,23 @@
 
 
 * [Base](#Base) ⇒ <code>base</code>
-  * [.$parent](#Base+$parent) : <code>base</code>
-  * [.keys](#Base+keys) : <code>array</code>
-  * [.$createContextGetter(key)](#Base+$createContextGetter)
-  * [.$setValue(val, [event])](#Base+$setValue) ⇒ <code>[Base](#Base)</code>
-  * [.$set(val, [event])](#Base+$set) ⇒ <code>[Base](#Base)</code>
-  * [.$setKeyInternal(key, [val], [property], [event])](#Base+$setKeyInternal)
-  * [.convert([options])](#Base+convert) ⇒ <code>object</code>
-  * [.each(fn)](#Base+each) ⇒ <code>\*</code>
-  * [.filter(options)](#Base+filter) ⇒ <code>base</code>
-  * [.find(path, [options])](#Base+find) ⇒ <code>array</code>
-  * [.get(path, [set])](#Base+get) ⇒ <code>base</code>
-  * [.lookDown(path, [options])](#Base+lookDown) ⇒ <code>object</code>
-  * [.lookUp(path, [options])](#Base+lookUp) ⇒ <code>object</code>
-  * [.map(fn)](#Base+map) ⇒ <code>\*</code>
-  * [.setWithPath(path, [set])](#Base+setWithPath) ⇒ <code>base</code>
-  * [.toString()](#Base+toString) ⇒ <code>string</code>
+  * _instance_
+    * [.$parent](#Base+$parent) : <code>base</code>
+    * [.keys](#Base+keys) : <code>array</code>
+    * [.$createContextGetter(key)](#Base+$createContextGetter)
+    * [.$setValue(val, [event])](#Base+$setValue) ⇒ <code>[Base](#Base)</code>
+    * [.set(val, [event])](#Base+set) ⇒ <code>[Base](#Base)</code>
+    * [.$setKeyInternal(key, [val], [property], [event])](#Base+$setKeyInternal)
+    * [.filter(options)](#Base+filter) ⇒ <code>base</code>
+    * [.find(path, [options])](#Base+find) ⇒ <code>array</code>
+    * [.get(path, [set])](#Base+get) ⇒ <code>base</code>
+    * [.lookDown(path, [options])](#Base+lookDown) ⇒ <code>object</code>
+    * [.lookUp(path, [options])](#Base+lookUp) ⇒ <code>object</code>
+    * [.map(fn)](#Base+map) ⇒ <code>\*</code>
+    * [.setWithPath(path, [set])](#Base+setWithPath) ⇒ <code>base</code>
+    * [.toString()](#Base+toString) ⇒ <code>string</code>
+  * _static_
+    * [.each: iterates in an array or object passed as context(fn:, excludes:)](#Base.each_ iterates in an array or object passed as context(this)) ⇒ <code>\*</code>
 
 <a name="Base+$parent"></a>
 ### base.$parent : <code>base</code>
@@ -63,8 +64,8 @@ Parent of base object
 | val | <code>\*</code> | The value that will be set on _$val   adds a listener on val if val is a base |
 | [event] | <code>Event</code> | Current event |
 
-<a name="Base+$set"></a>
-### base.$set(val, [event]) ⇒ <code>[Base](#Base)</code>
+<a name="Base+set"></a>
+### base.set(val, [event]) ⇒ <code>[Base](#Base)</code>
 **Kind**: instance method of <code>[Base](#Base)</code>  
 **Returns**: <code>[Base](#Base)</code> - this  
 
@@ -84,26 +85,9 @@ Parent of base object
 | Param | Type | Description |
 | --- | --- | --- |
 | key | <code>String</code> | Key to be set on base |
-| [val] | <code>\*</code> | The value that will be set on base[key]   uses .$set internaly   checks for ._$useVal|.$useVal on val to overwrite default behaviour |
+| [val] | <code>\*</code> | The value that will be set on base[key]   uses .set internaly   checks for ._$useVal|.$useVal on val to overwrite default behaviour |
 | [property] | <code>[Base](#Base)</code> | property if base[key] is already defined |
 | [event] | <code>Event</code> | adds emiters to event if event is defined   when false event emiters are not added |
-
-<a name="Base+convert"></a>
-### base.convert([options]) ⇒ <code>object</code>
-**Kind**: instance method of <code>[Base](#Base)</code>  
-
-| Param | Type |
-| --- | --- |
-| [options] | <code>object</code> | 
-| options.fnToString | <code>boolean</code> | 
-
-<a name="Base+each"></a>
-### base.each(fn) ⇒ <code>\*</code>
-**Kind**: instance method of <code>[Base](#Base)</code>  
-
-| Param | Type |
-| --- | --- |
-| fn | <code>function</code> | 
 
 <a name="Base+filter"></a>
 ### base.filter(options) ⇒ <code>base</code>
@@ -177,3 +161,12 @@ Parent of base object
 ### base.toString() ⇒ <code>string</code>
 **Kind**: instance method of <code>[Base](#Base)</code>  
 **Returns**: <code>string</code> - String of the object, including stringified functions  
+<a name="Base.each_ iterates in an array or object passed as context(this)"></a>
+### Base.each: iterates in an array or object passed as context(fn:, excludes:) ⇒ <code>\*</code>
+**Kind**: static method of <code>[Base](#Base)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fn: | <code>function</code> | the function in which will be executed for every item or value/key in the array/object |
+| excludes: | <code>function</code> | a function or string (only allowed for objects) to be ignored when iterating |
+
