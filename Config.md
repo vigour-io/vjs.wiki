@@ -52,6 +52,12 @@ service
 
 ### Configure the service
 
+There are many ways to configure a service, all of which are described here and respect this order of priority
+```
+default values -> environment variables -> config files -> (instantiation parameters OR command line arguments)
+```
+where `->` means `is overridden by`
+
 #### via Default values
 
 Configure default values directly in the service's package ([an example](https://github.com/vigour-io/service/blob/master/package.json#L41))
@@ -62,6 +68,17 @@ Configure default values directly in the service's package ([an example](https:/
   }
 }
 ```
+
+#### via the Environment
+
+Configure environment-specific values with environment variables simply by adding an `env` key in the config ([an example](https://github.com/vigour-io/service/blob/master/package.json#L49))
+```
+"startMessage": {
+  "val": "starting dat service",
+  "env": "SERVICE_START_MESSAGE"
+}
+```
+When the service is launched, if the `SERVICE_START_MESSAGE` environment variable is set, the service's config will hold its value.
 
 #### via Files
 
@@ -84,18 +101,6 @@ service --mergeFiles someAdditionalConfig.json
 ```
 service --mergeFiles '["gitConfig.json","slackConfig.json"]'
 ```
-
-
-#### via the Environment
-
-Configure environment-specific values with environment variables simply by adding an `env` key in the config ([an example](https://github.com/vigour-io/service/blob/master/package.json#L49))
-```
-"startMessage": {
-  "val": "starting dat service",
-  "env": "SERVICE_START_MESSAGE"
-}
-```
-When the service is launched, if the `SERVICE_START_MESSAGE` environment variable is set, the service's config will hold its value.
 
 #### via Instantiation
 
