@@ -60,7 +60,7 @@ where `->` means `is overridden by`
 
 #### via Default values
 
-Configure default values directly in the service's package ([an example](https://github.com/vigour-io/service/blob/master/package.json#L41))
+Configure default values directly in the service's package ([an example](https://github.com/vigour-io/service/blob/master/package.json#L42))
 ```
 "vigour": {
   "port": {
@@ -71,7 +71,7 @@ Configure default values directly in the service's package ([an example](https:/
 
 #### via the Environment
 
-Configure environment-specific values with environment variables simply by adding an `env` key in the config ([an example](https://github.com/vigour-io/service/blob/master/package.json#L49))
+Configure environment-specific values with environment variables simply by adding an `env` key in the config ([an example](https://github.com/vigour-io/service/blob/master/package.json#L50))
 ```
 "startMessage": {
   "val": "starting dat service",
@@ -120,10 +120,15 @@ For top-level configuration properties, just prefix the property name with `--` 
 ```
 service --port 8002
 ```
-For deeper properties, just provide a JSON string and it will be merged into the config ([an example](https://github.com/vigour-io/service/blob/master/package.json#L15))
+For deeper properties, you can use dot notation ([an example](https://github.com/vigour-io/service/blob/master/package.json#L15))
+```
+service --deep.config.property Fantastic
+```
+You can also provide a JSON string and it will be merged into the config ([an example](https://github.com/vigour-io/service/blob/master/package.json#L16))
 ```
 service --deep '{"config": {"property": "Excellent"}}'
 ```
+
 
 ### Getting the config inside the service
 
