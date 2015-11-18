@@ -65,7 +65,26 @@ Configure default values directly in the service's package ([an example](https:/
 
 #### via Files
 
-Explanation coming soon (feature is there, I just need to make an example of it and add a description here)
+##### Replace config
+
+You can completely ignore all other configuration and replace it with the data contained in one or many json files with the `configFiles` option.
+```
+service --configFiles fullConfig.json
+```
+```
+service --configFiles '["halfConfig.json","otherHalf.json"]'
+```
+
+##### Add to config
+
+You can also simply add or merge a few configuration properties contained in one or many json files with the `mergeFiles` option.
+```
+service --mergeFiles someAdditionalConfig.json
+```
+```
+service --mergeFiles '["gitConfig.json","slackConfig.json"]'
+```
+
 
 #### via the Environment
 
