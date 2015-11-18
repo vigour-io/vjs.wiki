@@ -91,6 +91,7 @@ service --configFiles fullConfig.json
 ```
 service --configFiles '["halfConfig.json","otherHalf.json"]'
 ```
+If multiple files are specified, they will be merged together, with precedence corresponding to the order in the array (values in `otherHalf.json` clobber the same values in `halfConfid.json`).
 
 ##### Add to config
 
@@ -101,6 +102,7 @@ service --mergeFiles someAdditionalConfig.json
 ```
 service --mergeFiles '["gitConfig.json","slackConfig.json"]'
 ```
+If multiple files are specified, they will be merged together, with precedence corresponding to the order in the array (values in `gitConfig.json` clobber the same values in `slackConfig.json`).
 
 #### via Instantiation
 
